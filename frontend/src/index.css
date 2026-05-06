@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  @apply bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+  min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ── Leaflet Map Fix ─────────────────────────────────────────── */
+.leaflet-container {
+  z-index: 0;
+  border-radius: 0.75rem;
+}
+
+/* ── SOS Button Glow ─────────────────────────────────────────── */
+.sos-btn {
+  @apply relative flex items-center justify-center rounded-full text-white font-black tracking-widest uppercase;
+  background: linear-gradient(135deg, #f43f5e, #be123c);
+  box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7);
+  animation: sos-pulse 2s infinite;
+}
+
+.sos-btn:active {
+  transform: scale(0.96);
+}
+
+@keyframes sos-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+  70%  { box-shadow: 0 0 0 20px rgba(244, 63, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+}
+
+/* Active SOS — larger pulse */
+.sos-btn.active {
+  animation: sos-pulse-active 0.8s infinite;
+}
+
+@keyframes sos-pulse-active {
+  0%   { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.9); }
+  70%  { box-shadow: 0 0 0 35px rgba(244, 63, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.9); }
+}
+
+/* ── Card Glass ──────────────────────────────────────────────── */
+.glass-card {
+  @apply bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { @apply bg-gray-100 dark:bg-gray-900; }
+::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-gray-700 rounded-full; }
+
+/* ── Input Focus ─────────────────────────────────────────────── */
+.input-field {
+  @apply w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 
+         bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100
+         placeholder-gray-400 dark:placeholder-gray-500
+         focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+         transition-all duration-200;
+}
+
+/* ── Fake Call Ring Animation ────────────────────────────────── */
+@keyframes phone-ring {
+  0%, 100% { transform: rotate(-15deg); }
+  25%       { transform: rotate(15deg); }
+  50%       { transform: rotate(-10deg); }
+  75%       { transform: rotate(10deg); }
+}
+
+.phone-ring {
+  animation: phone-ring 0.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* ── Gradient backgrounds ────────────────────────────────────── */
+.hero-gradient {
+  background: linear-gradient(135deg, #f43f5e 0%, #be123c 50%, #7f1d1d 100%);
+}
+
+.safe-gradient {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
